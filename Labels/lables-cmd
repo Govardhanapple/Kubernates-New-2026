@@ -1,0 +1,24 @@
+# 🔍 View Labels
+kubectl get pods --show-labels                 # Show labels for all pods
+kubectl get pod <pod-name> --show-labels       # Show labels for a specific pod
+
+# 🛠 Add Labels
+kubectl label pod <pod-name> app=wordpress     # Add label "app=wordpress"
+kubectl label pod <pod-name> env=dev           # Add label "env=dev"
+
+# ✏️ Update Labels
+kubectl label pod <pod-name> app=nginx --overwrite   # Update existing label
+
+# ❌ Remove Labels
+kubectl label pod <pod-name> app-              # Remove label "app"
+
+# 🎯 Filter Pods by Label
+kubectl get pods -l app=wordpress              # Get pods with label app=wordpress
+kubectl get pods -l tier=frontend              # Get pods with label tier=frontend
+kubectl get pods -l env=production             # Get pods with label env=production
+
+# 🔗 Multiple Label Conditions
+kubectl get pods -l app=wordpress,tier=frontend   # Pods matching both labels
+
+# 📊 Show Labels in Wide Output
+kubectl get pods -o wide --show-labels         # Show labels with extra pod info

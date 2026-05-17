@@ -1,0 +1,26 @@
+root@tf-machine:~/Kubernates-New-2026# ls
+Labels  POD
+root@tf-machine:~/Kubernates-New-2026# mkdir Tenan+toleration
+root@tf-machine:~/Kubernates-New-2026# cd Tenan+toleration/
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration# vi toleration.yaml
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration# kubectl create -f toleration.yaml
+pod/team-a-pod created
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration# kubectl get pod -o wide
+NAME                     READY   STATUS    RESTARTS   AGE     IP             NODE                              NOMINATED NODE   READINESS GATES
+my-pod                   1/1     Running   0          4m41s   10.244.1.26    aks-default-27168561-vmss000000   <none>           <none>
+my-pod-77946c99d-9kq76   1/1     Running   0          5m7s    10.244.1.135   aks-default-27168561-vmss000000   <none>           <none>
+my-pod-77946c99d-dnsg9   1/1     Running   0          5m7s    10.244.1.133   aks-default-27168561-vmss000000   <none>           <none>
+my-pod-77946c99d-qx728   1/1     Running   0          5m7s    10.244.1.172   aks-default-27168561-vmss000000   <none>           <none>
+team-a-pod               1/1     Running   0          10s     10.244.0.76    aks-default-27168561-vmss000001   <none>           <none>
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration# kubectl get pod team-a-pod -o wide
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE                              NOMINATED NODE   READINESS GATES
+team-a-pod   1/1     Running   0          42s   10.244.0.76   aks-default-27168561-vmss000001   <none>           <none>
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration#
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration# kubectl taint nodes aks-default-27168561-vmss000001 dedicated=teamA:NoSchedule-
+node/aks-default-27168561-vmss000001 untainted
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration# kubectl taint nodes aks-default-27168561-vmss000000 dedicated=teamA:NoSchedule
+node/aks-default-27168561-vmss000000 tainted
+root@tf-machine:~/Kubernates-New-2026/Tenan+toleration# kubectl taint nodes aks-default-27168561-vmss000000 dedicated=teamA:NoSchedule-
+node/aks-default-27168561-vmss000000 untainted
+
+

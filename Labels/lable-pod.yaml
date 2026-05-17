@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: httpd-nginx-pod
+  labels:
+    app: web-stack
+    tier: frontend
+    env: production
+spec:
+  containers:
+  - name: httpd
+    image: httpd:latest
+    ports:
+    - containerPort: 80
+    # Apache Httpd serving content on port 80
+  - name: nginx-proxy
+    image: nginx:latest
+    ports:
+    - containerPort: 8080
+    

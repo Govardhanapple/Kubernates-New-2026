@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: wordpress-nginx-pod
+  labels:
+    app: wordpress-nginx
+    tier: frontend
+    env: production
+spec:
+  containers:
+  - name: wordpress
+    image: wordpress:latest
+    ports:
+    - containerPort: 80
+    # Labels help Services/Deployments target this pod
+  - name: nginx-sidecar
+    image: nginx:latest
+    ports:
+    - containerPort: 8080
+      # Acts as reverse proxy / caching layer

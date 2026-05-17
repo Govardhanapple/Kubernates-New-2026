@@ -1,0 +1,38 @@
+# 🔍 Pod Management
+kubectl get pods                          # List pods in current namespace
+kubectl get pods --all-namespaces         # List pods across all namespaces
+kubectl describe pod <pod-name>           # Detailed info about a pod
+kubectl get pod <pod-name> -o yaml        # View pod YAML definition
+
+# 🚀 Pod Creation
+kubectl apply -f pod.yaml                 # Create pod from YAML
+kubectl run mypod --image=nginx --restart=Never   # Create pod directly from image
+
+# 🛑 Pod Deletion
+kubectl delete pod <pod-name>             # Delete a specific pod
+kubectl delete pod -l app=nginx           # Delete pods by label
+kubectl delete pods --all                 # Delete all pods in namespace
+kubectl delete pod <pod-name> --grace-period=0 --force   # Force delete pod
+
+# 📊 Pod Status & Logs
+kubectl get pod <pod-name> -o wide        # Check pod status
+kubectl logs <pod-name>                   # View logs of a pod
+kubectl logs <pod-name> -c <container-name>   # Logs of specific container
+kubectl logs -f <pod-name>                # Stream logs (live tail)
+
+# 🖥️ Pod Access
+kubectl exec -it <pod-name> -- /bin/bash  # Open interactive shell inside pod
+kubectl exec <pod-name> -- ls /usr/share/nginx/html   # Run command inside pod
+
+# ⚙️ Labels & Selectors
+kubectl label pod <pod-name> app=wordpress   # Add label to pod
+kubectl get pods --show-labels               # View labels
+kubectl get pods -l app=nginx                # Filter pods by label
+
+# 🧹 Pod Cleanup
+kubectl delete pods --all                 # Delete all pods in namespace
+kubectl delete pod <pod-name> --grace-period=0 --force   # Force delete immediately
+
+# 📦 Advanced
+kubectl explain pod                       # Explain pod resource (docs)
+kubectl apply -f pod.yaml --dry-run=client   # Dry-run pod creation (test YAML)

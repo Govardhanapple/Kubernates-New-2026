@@ -1,0 +1,3 @@
+root@tf-machine:~/Kubernates-New-2026/NodeSelectorORaffinity# kubectl label nodes aks-default-27168561-vmss000001 mynode=Node1
+node/aks-default-27168561-vmss000001 labeled
+root@tf-machine:~/Kubernates-New-2026/NodeSelectorORaffinity#
